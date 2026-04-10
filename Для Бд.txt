@@ -1,0 +1,62 @@
+Как построить диаграмму в DBeaver (SQLite)
+Откройте DBeaver и создайте подключение:
+Database → New Database Connection → SQLite.
+В поле файла укажите вашу БД:
+...\WrestlingSessionLog\bin\Debug\net8.0-windows\wrestling-journal.db
+(или путь, который показывает приложение в шапке).
+Подключитесь и в дереве слева откройте схему (main) → Tables.
+Выделите таблицы: Coaches, Students, Groups, GroupStudents, Attendances.
+ПКМ по выделению → ER Diagram (или View Diagram).
+В открывшейся диаграмме:
+нажмите авто-раскладку (Layout / Auto layout);
+при необходимости включите отображение FK/PK.
+Экспорт в файл:
+в окне диаграммы нажмите иконку Save as Image (или Export);
+выберите PNG и сохраните.
+
+
+-- Wrestling Session Log (SQLite)
+-- Полный скрипт создания структуры БД
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS Coaches (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS Students (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    FullName TEXT NOT NULL UNIQUE,
+    Age INTEGER NOT NULL,
+    WeightCategory TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS Groups (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    DayOfWeek TEXT NOT NULL,
+    TimeSlot TEXT NOT NULL,
+    UNIQUE (DayOfWeek, TimeSlot)
+);
+CREATE TABLE IF NOT EXISTS GroupStudents (
+    GroupId INTEGER NOT NULL,
+    StudentId INTEGER NOT NULL,
+    PRIMARY KEY (GroupId, StudentId),
+    FOREIGN KEY (GroupId) REFERENCES Groups(Id),
+    FOREIGN KEY (StudentId) REFERENCES Students(Id)
+);
+CREATE TABLE IF NOT EXISTS Attendances (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    StudentId INTEGER NOT NULL,
+    GroupId INTEGER NOT NULL,
+    CoachId INTEGER NOT NULL,
+    SessionDate TEXT NOT NULL, -- yyyy-MM-dd
+    Present INTEGER NOT NULL,  -- 0/1
+    FOREIGN KEY (StudentId) REFERENCES Students(Id),
+    FOREIGN KEY (GroupId) REFERENCES Groups(Id),
+    FOREIGN KEY (CoachId) REFERENCES Coaches(Id),
+    UNIQUE (StudentId, GroupId, SessionDate)
+);
+-- Индексы (рекомендуется для ускорения выборок)
+CREATE INDEX IF NOT EXISTS IX_Attendances_GroupId_SessionDate
+    ON Attendances (GroupId, SessionDate);
+CREATE INDEX IF NOT EXISTS IX_Attendances_StudentId
+    ON Attendances (StudentId);
+CREATE INDEX IF NOT EXISTS IX_GroupStudents_StudentId
+    ON GroupStudents (StudentId);
