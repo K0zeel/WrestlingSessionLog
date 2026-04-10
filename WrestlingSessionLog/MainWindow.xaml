@@ -1,0 +1,82 @@
+﻿<Window x:Class="WrestlingSessionLog.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WrestlingSessionLog"
+        mc:Ignorable="d"
+        Title="Журнал посещения тренировок по борьбе" Height="760" Width="1080" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12" Background="#FAFAFA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Padding="10" Margin="0,0,0,12" Background="#F5F5F5" CornerRadius="6">
+            <StackPanel>
+                <TextBlock x:Name="CoachTextBlock" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock x:Name="DbPathTextBlock" Margin="0,4,0,0" Foreground="#555555" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <GroupBox Header="Ученики" Grid.Row="1" Grid.Column="0" Margin="0,0,6,0">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <WrapPanel Grid.Row="0" Margin="0,0,0,8" ItemHeight="30">
+                    <TextBox x:Name="StudentNameTextBox" Width="250" Height="30" Margin="0,0,8,8" VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="StudentAgeTextBox" Width="90" Height="30" Margin="0,0,8,8" VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="WeightCategoryTextBox" Width="145" Height="30" Margin="0,0,8,8" VerticalContentAlignment="Center"/>
+                    <Button Content="Добавить ученика" Width="150" Height="30" Margin="0,0,0,8" Click="AddStudentButton_Click"/>
+                </WrapPanel>
+                <DataGrid x:Name="StudentsDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                        <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="100"/>
+                        <DataGridTextColumn Header="Весовая категория" Binding="{Binding WeightCategory}" Width="160"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Посещаемость" Grid.Row="1" Grid.Column="1" Margin="6,0,0,0">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <WrapPanel Grid.Row="0" Margin="0,0,0,8" ItemHeight="30">
+                    <DatePicker x:Name="SessionDatePicker" Width="145" Height="30" Margin="0,0,8,8"/>
+                    <ComboBox x:Name="DayComboBox" Width="140" Height="30" Margin="0,0,8,8"/>
+                    <ComboBox x:Name="TimeComboBox" Width="95" Height="30" Margin="0,0,8,8"/>
+                    <Button Content="Загрузить" Width="100" Height="30" Margin="0,0,8,8" Click="LoadAttendanceButton_Click"/>
+                    <Button Content="Сохранить посещаемость" Width="190" Height="30" Margin="0,0,0,8" Click="SaveAttendanceButton_Click"/>
+                </WrapPanel>
+                <DataGrid x:Name="AttendanceDataGrid" Grid.Row="1" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ученик" Binding="{Binding StudentName}" Width="*"/>
+                        <DataGridCheckBoxColumn Header="Присутствовал" Binding="{Binding IsPresent}" Width="130"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="150"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="Импорт из Excel" Height="32" Click="ImportButton_Click"/>
+            <Button Grid.Column="2" Content="Экспорт посещаемости" Height="32" Click="ExportButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>
