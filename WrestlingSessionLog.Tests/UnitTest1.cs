@@ -5,7 +5,7 @@ namespace WrestlingSessionLog.Tests;
 public sealed class DatabaseServiceTests
 {
     [Fact]
-    public void Initialize_CreatesGroupsAndSeedsTenStudentsPerGroup()
+    public void Initialize_CreatesGroupsWithoutAutomaticStudents()
     {
         using var fixture = new TestDbFixture();
         var db = fixture.Database;
@@ -13,8 +13,7 @@ public sealed class DatabaseServiceTests
         var groupId = db.GetOrCreateGroup("Понедельник", "15:00");
         var students = db.GetStudentsByGroup(groupId);
 
-        Assert.Equal(10, students.Count);
-        Assert.All(students, s => Assert.Contains(' ', s.FullName));
+        Assert.Empty(students);
     }
 
     [Fact]
@@ -54,7 +53,10 @@ public sealed class DatabaseServiceTests
         var groupId = db.GetOrCreateGroup("Среда", "18:00");
         var coach = db.AddCoach("Петров П.П.");
         var date = new DateOnly(2026, 04, 10);
-        var targetStudent = db.GetStudentsByGroup(groupId).First();
+        var uniqueName = $"Тестов Алексей Сергеевич {Guid.NewGuid():N}";
+        db.AddStudent(uniqueName, 13, "40-42 кг");
+        var targetStudent = db.GetStudents().Single(s => s.FullName == uniqueName);
+        db.AssignStudentToGroup(targetStudent.Id, groupId);
 
         db.SaveAttendance(date, groupId, coach.Id, new[]
         {

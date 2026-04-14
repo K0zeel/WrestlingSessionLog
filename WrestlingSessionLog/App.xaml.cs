@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.IO;
 
 namespace WrestlingSessionLog;
 
@@ -12,7 +13,13 @@ public partial class App : Application
         {
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-            var dbPath = System.IO.Path.Combine(AppContext.BaseDirectory, "wrestling-journal.db");
+            var dbPath = Path.Combine(AppContext.BaseDirectory, "wrestling-journal.db");
+            var templateDbPath = Path.Combine(AppContext.BaseDirectory, "wrestling-journal.template.db");
+            if (!File.Exists(dbPath) && File.Exists(templateDbPath))
+            {
+                File.Copy(templateDbPath, dbPath);
+            }
+
             var database = new DatabaseService(dbPath);
 
             var loginWindow = new CoachSelectionWindow(database);

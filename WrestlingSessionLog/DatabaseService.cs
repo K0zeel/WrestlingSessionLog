@@ -13,22 +13,6 @@ public sealed class DatabaseService
         "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"
     ];
 
-    private static readonly string[] SeedLastNames =
-    [
-        "Иванов", "Петров", "Сидоров", "Кузнецов", "Смирнов", "Попов", "Васильев", "Соколов",
-        "Михайлов", "Новиков", "Федоров", "Морозов", "Волков", "Алексеев", "Лебедев"
-    ];
-    private static readonly string[] SeedFirstNames =
-    [
-        "Александр", "Дмитрий", "Максим", "Иван", "Артем", "Никита", "Егор", "Кирилл",
-        "Михаил", "Матвей", "Роман", "Илья", "Даниил", "Тимур", "Владислав"
-    ];
-    private static readonly string[] SeedPatronymics =
-    [
-        "Александрович", "Дмитриевич", "Иванович", "Сергеевич", "Андреевич", "Михайлович",
-        "Павлович", "Викторович", "Олегович", "Николаевич", "Артемович", "Романович"
-    ];
-
     private readonly string _connectionString;
     public string DatabaseFilePath { get; }
 
@@ -41,7 +25,7 @@ public sealed class DatabaseService
 
     public List<Coach> GetCoaches()
     {
-        const string sql = "SELECT Id, Name FROM Coaches ORDER BY Name;";
+        const string sql = "SELECT CoachesId, Name FROM Coaches ORDER BY Name;";
         return QueryList(sql, static reader => new Coach
         {
             Id = reader.GetInt32(0),
@@ -62,7 +46,7 @@ public sealed class DatabaseService
             INSERT INTO Coaches(Name)
             VALUES ($name)
             ON CONFLICT(Name) DO UPDATE SET Name = excluded.Name
-            RETURNING Id, Name;
+            RETURNING CoachesId, Name;
             """;
         cmd.Parameters.AddWithValue("$name", name.Trim());
         using var reader = cmd.ExecuteReader();
@@ -76,7 +60,7 @@ public sealed class DatabaseService
 
     public List<Student> GetStudents()
     {
-        const string sql = "SELECT Id, FullName, Age, WeightCategory FROM Students ORDER BY FullName;";
+        const string sql = "SELECT StudentsId, FullName, Age, WeightCategory FROM Students ORDER BY FullName;";
         return QueryList(sql, MapStudent);
     }
 
@@ -85,9 +69,9 @@ public sealed class DatabaseService
         using var connection = CreateOpenConnection();
         using var cmd = connection.CreateCommand();
         cmd.CommandText = """
-            SELECT s.Id, s.FullName, s.Age, s.WeightCategory
+            SELECT s.StudentsId, s.FullName, s.Age, s.WeightCategory
             FROM Students s
-            INNER JOIN GroupStudents gs ON gs.StudentId = s.Id
+            INNER JOIN GroupStudents gs ON gs.StudentId = s.StudentsId
             WHERE gs.GroupId = $groupId
             ORDER BY s.FullName;
             """;
@@ -143,7 +127,7 @@ public sealed class DatabaseService
         using var connection = CreateOpenConnection();
 
         using var getCmd = connection.CreateCommand();
-        getCmd.CommandText = "SELECT Id FROM Groups WHERE DayOfWeek = $day AND TimeSlot = $time;";
+        getCmd.CommandText = "SELECT GroupsId FROM Groups WHERE DayOfWeek = $day AND TimeSlot = $time;";
         getCmd.Parameters.AddWithValue("$day", day);
         getCmd.Parameters.AddWithValue("$time", time);
         var idObj = getCmd.ExecuteScalar();
@@ -156,7 +140,7 @@ public sealed class DatabaseService
         insertCmd.CommandText = """
             INSERT INTO Groups(DayOfWeek, TimeSlot)
             VALUES ($day, $time)
-            RETURNING Id;
+            RETURNING GroupsId;
             """;
         insertCmd.Parameters.AddWithValue("$day", day);
         insertCmd.Parameters.AddWithValue("$time", time);
@@ -169,11 +153,11 @@ public sealed class DatabaseService
         using var connection = CreateOpenConnection();
         using var cmd = connection.CreateCommand();
         cmd.CommandText = """
-            SELECT s.Id, s.FullName, COALESCE(a.Present, 0) AS Present
+            SELECT s.StudentsId, s.FullName, COALESCE(a.Present, 0) AS Present
             FROM GroupStudents gs
-            INNER JOIN Students s ON s.Id = gs.StudentId
+            INNER JOIN Students s ON s.StudentsId = gs.StudentId
             LEFT JOIN Attendances a
-                ON a.StudentId = s.Id
+                ON a.StudentId = s.StudentsId
                 AND a.GroupId = $groupId
                 AND a.SessionDate = $sessionDate
             WHERE gs.GroupId = $groupId
@@ -273,19 +257,19 @@ public sealed class DatabaseService
         using var cmd = connection.CreateCommand();
         cmd.CommandText = """
             CREATE TABLE IF NOT EXISTS Coaches(
-                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                CoachesId INTEGER PRIMARY KEY AUTOINCREMENT,
                 Name TEXT NOT NULL UNIQUE
             );
 
             CREATE TABLE IF NOT EXISTS Students(
-                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                StudentsId INTEGER PRIMARY KEY AUTOINCREMENT,
                 FullName TEXT NOT NULL UNIQUE,
                 Age INTEGER NOT NULL,
                 WeightCategory TEXT NOT NULL
             );
 
             CREATE TABLE IF NOT EXISTS Groups(
-                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                GroupsId INTEGER PRIMARY KEY AUTOINCREMENT,
                 DayOfWeek TEXT NOT NULL,
                 TimeSlot TEXT NOT NULL,
                 UNIQUE(DayOfWeek, TimeSlot)
@@ -295,20 +279,20 @@ public sealed class DatabaseService
                 GroupId INTEGER NOT NULL,
                 StudentId INTEGER NOT NULL,
                 PRIMARY KEY(GroupId, StudentId),
-                FOREIGN KEY(GroupId) REFERENCES Groups(Id),
-                FOREIGN KEY(StudentId) REFERENCES Students(Id)
+                FOREIGN KEY(GroupId) REFERENCES Groups(GroupsId),
+                FOREIGN KEY(StudentId) REFERENCES Students(StudentsId)
             );
 
             CREATE TABLE IF NOT EXISTS Attendances(
-                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                AttendancesId INTEGER PRIMARY KEY AUTOINCREMENT,
                 StudentId INTEGER NOT NULL,
                 GroupId INTEGER NOT NULL,
                 CoachId INTEGER NOT NULL,
                 SessionDate TEXT NOT NULL,
                 Present INTEGER NOT NULL,
-                FOREIGN KEY(StudentId) REFERENCES Students(Id),
-                FOREIGN KEY(GroupId) REFERENCES Groups(Id),
-                FOREIGN KEY(CoachId) REFERENCES Coaches(Id),
+                FOREIGN KEY(StudentId) REFERENCES Students(StudentsId),
+                FOREIGN KEY(GroupId) REFERENCES Groups(GroupsId),
+                FOREIGN KEY(CoachId) REFERENCES Coaches(CoachesId),
                 UNIQUE(StudentId, GroupId, SessionDate)
             );
             """;
@@ -322,8 +306,7 @@ public sealed class DatabaseService
             }
         }
 
-        NormalizeSyntheticStudentNames();
-        EnsureSeedStudentsPerGroup();
+        
     }
 
     private void UpsertStudent(string fullName, int age, string weightCategory)
@@ -346,141 +329,10 @@ public sealed class DatabaseService
     {
         using var connection = CreateOpenConnection();
         using var cmd = connection.CreateCommand();
-        cmd.CommandText = "SELECT Id FROM Students WHERE FullName = $fullName;";
+        cmd.CommandText = "SELECT StudentsId FROM Students WHERE FullName = $fullName;";
         cmd.Parameters.AddWithValue("$fullName", fullName);
         var idObj = cmd.ExecuteScalar();
         return idObj is long id ? (int)id : 0;
-    }
-
-    private void EnsureSeedStudentsPerGroup()
-    {
-        var usedNames = new HashSet<string>(GetStudents().Select(s => s.FullName));
-        var namePool = BuildSeedFullNames(500);
-        var nameIndex = 0;
-
-        foreach (var day in Days)
-        {
-            foreach (var time in TimeSlots)
-            {
-                var groupId = GetOrCreateGroup(day, time);
-                var currentStudents = GetStudentsByGroup(groupId);
-                if (currentStudents.Count >= 10)
-                {
-                    continue;
-                }
-
-                for (var i = currentStudents.Count + 1; i <= 10; i++)
-                {
-                    var studentName = GetNextUniqueSeedName(namePool, usedNames, ref nameIndex);
-                    var age = 10 + (i % 8);
-                    var weight = $"{26 + i * 2}-{28 + i * 2} кг";
-                    UpsertStudent(studentName, age, weight);
-                    var studentId = GetStudentIdByName(studentName);
-                    if (studentId != 0)
-                    {
-                        AssignStudentToGroup(studentId, groupId);
-                        usedNames.Add(studentName);
-                    }
-                }
-            }
-        }
-    }
-
-    private void NormalizeSyntheticStudentNames()
-    {
-        var syntheticIds = new List<int>();
-        using (var connection = CreateOpenConnection())
-        {
-            using var cmd = connection.CreateCommand();
-            cmd.CommandText = """
-                SELECT Id
-                FROM Students
-                WHERE FullName LIKE 'Ученик %';
-                """;
-            using var reader = cmd.ExecuteReader();
-            while (reader.Read())
-            {
-                syntheticIds.Add(reader.GetInt32(0));
-            }
-        }
-
-        if (syntheticIds.Count == 0)
-        {
-            return;
-        }
-
-        var usedNames = new HashSet<string>(GetStudents().Select(s => s.FullName));
-        var namePool = BuildSeedFullNames(500);
-        var nameIndex = 0;
-
-        foreach (var studentId in syntheticIds)
-        {
-            var newName = GetNextUniqueSeedName(namePool, usedNames, ref nameIndex);
-            UpdateStudentNameById(studentId, newName);
-            usedNames.Add(newName);
-        }
-    }
-
-    private void UpdateStudentNameById(int studentId, string newFullName)
-    {
-        using var connection = CreateOpenConnection();
-        using var cmd = connection.CreateCommand();
-        cmd.CommandText = """
-            UPDATE Students
-            SET FullName = $newFullName
-            WHERE Id = $studentId;
-            """;
-        cmd.Parameters.AddWithValue("$newFullName", newFullName);
-        cmd.Parameters.AddWithValue("$studentId", studentId);
-        cmd.ExecuteNonQuery();
-    }
-
-    private static List<string> BuildSeedFullNames(int requiredCount)
-    {
-        var result = new List<string>(requiredCount);
-        foreach (var lastName in SeedLastNames)
-        {
-            foreach (var firstName in SeedFirstNames)
-            {
-                foreach (var patronymic in SeedPatronymics)
-                {
-                    result.Add($"{lastName} {firstName} {patronymic}");
-                    if (result.Count >= requiredCount)
-                    {
-                        return result;
-                    }
-                }
-            }
-        }
-
-        return result;
-    }
-
-    private static string GetNextUniqueSeedName(
-        List<string> namePool,
-        HashSet<string> usedNames,
-        ref int nameIndex)
-    {
-        while (nameIndex < namePool.Count)
-        {
-            var candidate = namePool[nameIndex++];
-            if (!usedNames.Contains(candidate))
-            {
-                return candidate;
-            }
-        }
-
-        var fallbackCounter = 1;
-        while (true)
-        {
-            var fallback = $"Смирнов Алексей Иванович {fallbackCounter}";
-            if (!usedNames.Contains(fallback))
-            {
-                return fallback;
-            }
-
-            fallbackCounter++;
-        }
     }
 
     private SqliteConnection CreateOpenConnection()
