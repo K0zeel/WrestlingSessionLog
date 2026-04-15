@@ -1,0 +1,77 @@
+<mxfile host="app.diagrams.net" modified="2026-04-15T12:00:00.000Z" agent="5.0" version="22.1.0" type="device">
+  <diagram id="simple-wf" name="Wireframes">
+    <mxGraphModel dx="1100" dy="900" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Screen 1 -->
+        <mxCell id="s1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="320" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1t" value="Вход в журнал" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="240" y="55" width="320" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1l1" value="Тренер:" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="90" width="320" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1i1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="280" y="112" width="240" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1l2" value="Новый тренер (ФИО):" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="145" width="320" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1i2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="280" y="167" width="150" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1b0" value="Добавить" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="438" y="167" width="82" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1b1" value="Войти" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="210" width="180" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1b2" value="Отмена" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="248" width="180" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow -->
+        <mxCell id="arr" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1b1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Screen 2 -->
+        <mxCell id="s2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="120" y="400" width="560" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2t" value="Журнал посещаемости" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="120" y="412" width="560" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s2bl" value="Импорт Excel" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="135" y="445" width="100" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2name" value="Тренер: Фамилия И.О." style="text;html=1;strokeColor=none;fillColor=none;align=right;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="350" y="448" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2ch" value="Экспорт" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="555" y="445" width="110" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s2box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="135" y="485" width="530" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c1" value="Ученики группы&#xa;(таблица)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="155" y="505" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="Посещаемость&#xa;(дата, группа, отметки)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="405" y="505" width="240" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s2back" value="Назад" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="135" y="780" width="90" height="26" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

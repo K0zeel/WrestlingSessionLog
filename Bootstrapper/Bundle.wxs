@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Bundle Name="WrestLog" Version="1.0.0.0" Manufacturer="MakhinNU" UpgradeCode="5fc190b6-40d0-490a-8051-15abd31b334e">
+		<BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense" />
+
+		<Chain>
+			<ExePackage SourceFile="D:\Pract0410\WrestlingSessionLog\WrestlingSessionLog\bin\Debug\net8.0-windows\WrestlingSessionLog.exe" />
+		</Chain>
+	</Bundle>
+</Wix>

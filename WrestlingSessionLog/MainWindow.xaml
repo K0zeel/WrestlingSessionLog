@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Журнал посещения тренировок по борьбе" Height="760" Width="1080" MinWidth="900"
         WindowStartupLocation="CenterScreen">
-    <Grid Margin="12" Background="#FAFAFA">
+    <Grid Margin="12" Background="CadetBlue">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -35,7 +35,7 @@
                     <TextBox x:Name="StudentNameTextBox" Width="250" Height="30" Margin="0,0,8,8" VerticalContentAlignment="Center"/>
                     <TextBox x:Name="StudentAgeTextBox" Width="90" Height="30" Margin="0,0,8,8" VerticalContentAlignment="Center"/>
                     <TextBox x:Name="WeightCategoryTextBox" Width="145" Height="30" Margin="0,0,8,8" VerticalContentAlignment="Center"/>
-                    <Button Content="Добавить ученика" Width="150" Height="30" Margin="0,0,0,8" Click="AddStudentButton_Click"/>
+                    <Button Content="Добавить ученика" Width="150" Height="30" Margin="0,0,0,8" Click="AddStudentButton_Click" Background="Crimson"/>
                 </WrapPanel>
                 <DataGrid x:Name="StudentsDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
                     <DataGrid.Columns>
@@ -57,8 +57,8 @@
                     <DatePicker x:Name="SessionDatePicker" Width="145" Height="30" Margin="0,0,8,8"/>
                     <ComboBox x:Name="DayComboBox" Width="140" Height="30" Margin="0,0,8,8"/>
                     <ComboBox x:Name="TimeComboBox" Width="95" Height="30" Margin="0,0,8,8"/>
-                    <Button Content="Загрузить" Width="100" Height="30" Margin="0,0,8,8" Click="LoadAttendanceButton_Click"/>
-                    <Button Content="Сохранить посещаемость" Width="190" Height="30" Margin="0,0,0,8" Click="SaveAttendanceButton_Click"/>
+                    <Button Content="Загрузить" Width="100" Height="30" Margin="0,0,8,8" Click="LoadAttendanceButton_Click" Background="Crimson"/>
+                    <Button Content="Сохранить посещаемость" Width="190" Height="30" Margin="0,0,0,8" Click="SaveAttendanceButton_Click" Background="Crimson"/>
                 </WrapPanel>
                 <DataGrid x:Name="AttendanceDataGrid" Grid.Row="1" AutoGenerateColumns="False">
                     <DataGrid.Columns>
